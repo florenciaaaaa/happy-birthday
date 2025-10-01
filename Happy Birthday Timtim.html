@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Let's Celebrate Y(our) Birthday ^^</title>
+  <!-- Pixel Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    /* Body with custom background image */
+    body {
+      margin: 0;
+      background: url('pokemon birthday.gif') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Press Start 2P', cursive;
+      color: #333;
+    }
+
+    /* Page containers */
+    #page1, #page2 {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      max-width: 500px;
+      background: white;
+      border: 2px solid red;
+      border-radius: 2px;
+      box-shadow:
+        0 0 0 3px red; /* pixel-style border effect */
+      position: relative;
+      animation: float 2s ease-in-out infinite;
+    }
+
+    #page1.active, #page2.active {
+      display: flex;
+      animation: fadeIn 0.6s ease forwards, float 2s ease-in-out infinite;
+    }
+
+    img {
+      max-width: 160px;
+      margin-bottom: 20px;
+      user-select: none;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #e60000;
+      line-height: 1.5;
+    }
+
+    button {
+      background-color: #ffcb05;
+      border: 2px solid #d99f00;
+      padding: 5px 5px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 6px;
+      cursor: pointer;
+      color: #000;
+      margin: 3px;
+      font-family: 'Press Start 2P', cursive;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #e6b800;
+    }
+
+    #rundown-list {
+      text-align: left;
+      font-size: 10px;
+      color: #000;
+      margin-top: 10px;
+      line-height: 1.8;
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <div id="page1" class="active fade-in">
+    <img src="TimtimBobi.gif" alt="Pokémon" />
+    <h1>Let's Celebrate Y(our) Birthday🎉</h1>
+    <button id="goNext">NEXT</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div id="page2">
+    <h1>🎈 Our Agenda 🎈</h1>
+    <div id="rundown-list">
+      <p>09.45	Timtim jemput Bobi🚙</p>
+      <p>11.30	Ibadah✝️</p>
+      <p>14.00	Makan di Legend of Noodle Flavor Bliss🍜</p>
+      <p>16.00	Ambil makanan dan bagi-bagi🥡</p>
+      <p>18.00	Tukar kado🎂🎁</p>
+    </div>
+    <button id="goBack">BACK</button>
+  </div>
+
+  <!-- Birthday music -->
+  <audio id="birthdaySong" autoplay loop>
+    <source src="happy birthday instrument.mp3" type="audio/mpeg" />
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const goNextBtn = document.getElementById('goNext');
+    const goBackBtn = document.getElementById('goBack');
+    const birthdaySong = document.getElementById('birthdaySong');
+
+    function showPage(pageToShow) {
+      page1.classList.remove('active', 'fade-in');
+      page2.classList.remove('active', 'fade-in');
+      pageToShow.classList.add('active', 'fade-in');
+    }
+
+    goNextBtn.addEventListener('click', () => {
+      showPage(page2);
+    });
+
+    goBackBtn.addEventListener('click', () => {
+      showPage(page1);
+    });
+
+    // Attempt autoplay (may require interaction)
+    window.addEventListener('load', () => {
+      birthdaySong.play().catch(() => {
+        console.log('Autoplay prevented by browser');
+      });
+    });
+  </script>
+
+</body>
+</html>
